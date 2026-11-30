@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <title>抓取 → CSV → Flask 展示</title>
+  <style>
+    body { font-family: sans-serif; max-width: 760px; margin: 2em auto; }
+    li { margin: 0.35em 0; }
+    a { color: #162c46; }
+    .price { color: #c00; font-weight: bold; }
+    .rating { color: #888; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>抓取 → CSV → Flask 展示</h1>
+  <p>共 {{ total }} 条记录</p>
+
+  <form method="get" action="/">
+    <input type="text" name="q" value="{{ q }}" placeholder="按书名搜索…">
+    <button type="submit">搜索</button>
+    {% if q %}<a href="/">清除</a>{% endif %}
+  </form>
+
+  {% if q %}<p>搜索「{{ q }}」的结果（{{ total }} 条）：</p>{% endif %}
+
+  {% if items %}
+    <ul>
+    {% for it in items %}
+      <li>
+        <a href="{{ it.url }}">{{ it.title }}</a>
+        <span class="price">{{ it.price }}</span>
+        <span class="rating">（{{ it.rating }} 星）</span>
+      </li>
+    {% endfor %}
+    </ul>
+  {% else %}
+    <p>（无匹配结果，换个关键词试试）</p>
+  {% endif %}
+</body>
+</html>
